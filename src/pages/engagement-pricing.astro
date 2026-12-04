@@ -7,11 +7,16 @@ import CtaBand from '../components/CtaBand.astro';
 import PricingFaq from '../components/PricingFaq.astro';
 import { engagementFaq } from '../data/faq';
 import { engagement } from '../data/pricing';
+import { ogImageUrl } from '../lib/seo';
+import ogPhoto from '../assets/galleries/engagements-2026/0008.jpg';
+
+const ogImage = await ogImageUrl(ogPhoto, Astro.site);
 ---
 
 <BaseLayout
   title="Engagement Pricing | New Haven CT | Elm City Photography"
   description="Engagement session pricing from Elm City Photography in New Haven, CT. Sessions from $375. Travel anywhere in Connecticut included."
+  image={ogImage}
 >
   <section class="px-5 pt-20 md:px-10 md:pt-24">
     <div class="mx-auto max-w-6xl">
@@ -28,5 +33,5 @@ import { engagement } from '../data/pricing';
 
   <PricingFaq items={engagementFaq} />
 
-  <CtaBand title="Let's plan your session." secondary={{ href: '/', label: 'See the portfolio' }} />
+  <CtaBand title="Let's plan your session." secondary={{ href: '/engagements/', label: 'See engagement photos' }} />
 </BaseLayout>

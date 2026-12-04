@@ -37,3 +37,9 @@ export function getGalleryImages(slug: string): GalleryImage[] {
       };
     });
 }
+
+export function getGalleryImage(slug: string, filename: string): GalleryImage {
+  const found = getGalleryImages(slug).find((i) => i.filename === filename);
+  if (!found) throw new Error(`Missing photo ${filename} in src/assets/galleries/${slug}/`);
+  return found;
+}

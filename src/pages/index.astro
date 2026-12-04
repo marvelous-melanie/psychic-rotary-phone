@@ -2,13 +2,17 @@
 import { Image, getImage } from 'astro:assets';
 import { withBase } from '../lib/paths';
 import { getGalleryImages } from '../lib/galleries';
+import { ogImageUrl } from '../lib/seo';
+import PhotoColumn from '../components/PhotoColumn.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import aboutPhoto from '../assets/about-photo.jpg';
 import heroLeft from '../assets/galleries/engagements-2026/0011.jpg';
 import heroRight from '../assets/galleries/engagements-2026/0016.jpg';
 
-const heroLeftImg = await getImage({ src: heroLeft, width: 1400, format: 'webp', quality: 82 });
-const heroRightImg = await getImage({ src: heroRight, width: 1400, format: 'webp', quality: 82 });
+const heroWidths = [480, 720, 1000, 1400];
+const heroLeftImg = await getImage({ src: heroLeft, widths: heroWidths, sizes: '50vw', format: 'webp', quality: 82 });
+const heroRightImg = await getImage({ src: heroRight, widths: heroWidths, sizes: '50vw', format: 'webp', quality: 82 });
+const ogImage = await ogImageUrl(heroLeft, Astro.site);
 
 // Display order for the homepage column.
 const order = ['0005.jpg', '0006.jpg', '0007.jpg', '0008.jpg', '0009.jpg', '0002.jpg', '0003.jpg', '0004.jpg'];
@@ -19,7 +23,7 @@ const photos = order.map((f) => all.find((i) => i.filename === f)).filter((i) =>
 <BaseLayout
   title="Elm City Photography | Cinematic Wedding Photographer | New Haven CT"
   description="Cinematic, documentary-style wedding and engagement photography based in New Haven, CT. Honest moments, true-to-life color, and photos that still feel like you in twenty years."
-  heroPreload={heroLeftImg.src}
+  image={ogImage}
 >
   <!-- ── HERO ─────────────────────────────────────────────────────── -->
   <section class="bg-forest px-3 pb-3 pt-6 md:px-10 md:pb-10 md:pt-8">
@@ -38,12 +42,20 @@ const photos = order.map((f) => all.find((i) => i.filename === f)).filter((i) =>
     <div class="mx-auto mt-8 grid max-w-[min(1440px,calc(120vh+0.75rem))] grid-cols-2 gap-2 md:mt-12 md:gap-3">
       <img
         src={heroLeftImg.src}
+        srcset={heroLeftImg.srcSet.attribute}
+        sizes="50vw"
+        width={heroLeftImg.attributes.width}
+        height={heroLeftImg.attributes.height}
         alt="A couple sharing a kiss at golden hour"
         class="aspect-[2/3] w-full rounded-2xl object-cover md:aspect-[4/5] object-[50%_35%] md:rounded-3xl"
         fetchpriority="high"
       />
       <img
         src={heroRightImg.src}
+        srcset={heroRightImg.srcSet.attribute}
+        sizes="50vw"
+        width={heroRightImg.attributes.width}
+        height={heroRightImg.attributes.height}
         alt="A couple embracing between tall stone columns"
         class="aspect-[2/3] w-full rounded-2xl object-cover md:aspect-[4/5] object-[68%_78%] md:rounded-3xl"
         loading="eager"
@@ -87,27 +99,14 @@ const photos = order.map((f) => all.find((i) => i.filename === f)).filter((i) =>
 
   <!-- ── ENGAGEMENT PHOTOS ────────────────────────────────────────── -->
   <section class="bg-forest px-4 py-12 md:px-10 md:py-20">
-    <ul class="mx-auto flex max-w-5xl flex-col items-center gap-12 md:gap-20">
-      {
-        photos.map((img) => (
-          <li class="photo-reveal flex w-full justify-center">
-            <div class="bg-[#fbfaf6] p-3 shadow-xl md:p-6">
-              <Image
-                src={img.image}
-                alt={img.alt}
-                widths={[640, 960, 1400, 2000]}
-                sizes="(min-width: 1104px) 1024px, 100vw"
-                class="block h-auto max-h-[calc(92vh-3rem)] w-auto max-w-full"
-                loading="lazy"
-              />
-            </div>
-          </li>
-        ))
-      }
-    </ul>
+    <PhotoColumn photos={photos} />
 
     <div class="mt-12 text-center md:mt-20">
       <a href={withBase('/contact/')} class="btn-pill btn-gold md:!px-16 md:!py-5">Book your session</a>
+      <div class="mt-6 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href={withBase('/weddings/')} class="btn-pill border-2 border-cream/40 text-cream hover:border-cream">Wedding portfolio</a>
+        <a href={withBase('/engagements/')} class="btn-pill border-2 border-cream/40 text-cream hover:border-cream">Engagement portfolio</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
