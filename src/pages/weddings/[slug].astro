@@ -43,7 +43,7 @@ const structuredData = {
 <BaseLayout title={`${wedding.names} | Wedding Photos | Elm City Photography`} {description} image={ogImage}>
   <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 
-  <PageHero eyebrow="Wedding" title={wedding.names} intro="Their wedding day as it happened, photographed by Elm City Photography.">
+  <PageHero eyebrow="Wedding" title={wedding.names}>
     <Breadcrumbs
       items={[
         { label: 'Weddings', href: '/weddings/' },
