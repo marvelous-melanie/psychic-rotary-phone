@@ -1,13 +1,18 @@
 ---
+import { withBase } from '../lib/paths';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import aboutPhoto from '../assets/about-photo.jpg';
+import { ogImageUrl } from '../lib/seo';
+
+const ogImage = await ogImageUrl(aboutPhoto, Astro.site);
 ---
 
 <BaseLayout
   title="About | Photographers in New Haven CT | Elm City Photography"
   description="Meet Elm City Photography, a small cinematic, documentary-style wedding photography studio based in New Haven, CT, serving Connecticut, New England, and beyond."
+  image={ogImage}
 >
   <section class="bg-forest px-5 pb-16 pt-12 text-cream md:px-10 md:pb-24 md:pt-16">
     <div class="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-16">
@@ -47,6 +52,12 @@ import aboutPhoto from '../assets/about-photo.jpg';
         <p>
           So we work like documentary photographers. We watch, we wait, and we stay out of the way while your day unfolds. Then we frame it the way a filmmaker
           would, with careful light and composition, so the real moments look as big as they felt.
+        </p>
+        <p>
+          See it for yourself in our <a href={withBase('/weddings/')} class="text-forest underline decoration-gold underline-offset-4 hover:text-moss"
+            >wedding portfolio</a
+          >
+          and <a href={withBase('/engagements/')} class="text-forest underline decoration-gold underline-offset-4 hover:text-moss">engagement photos</a>.
         </p>
       </div>
     </div>

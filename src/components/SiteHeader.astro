@@ -11,6 +11,14 @@ type NavLink = { href: string; label: string; children?: { href: string; label: 
 const links: NavLink[] = [
   { href: '/', label: 'Home' },
   {
+    href: '/weddings/',
+    label: 'Portfolio',
+    children: [
+      { href: '/weddings/', label: 'Weddings', mobileLabel: 'Wedding portfolio' },
+      { href: '/engagements/', label: 'Engagements', mobileLabel: 'Engagement portfolio' },
+    ],
+  },
+  {
     href: '/wedding-pricing/',
     label: 'Pricing',
     children: [

@@ -13,6 +13,11 @@ Replies within 48 hours.
 
 ## Portfolio
 
-- [Portfolio](https://elmcityphotography.com/)
+- [Home](https://elmcityphotography.com/)
+- [Weddings](https://elmcityphotography.com/weddings/): selected weddings, each shown as one photo story from getting ready to the celebration.
+  - [Christina & Raiem](https://elmcityphotography.com/weddings/christina-raiem/)
+  - [Ben & Jenny](https://elmcityphotography.com/weddings/ben-jenny/)
+- [Engagements](https://elmcityphotography.com/engagements/): engagement and proposal sessions in New Haven and around Connecticut.
+- [Wildlife](https://elmcityphotography.com/wildlife/)
 - [About](https://elmcityphotography.com/about/)
 - [Contact / booking](https://elmcityphotography.com/contact/)
