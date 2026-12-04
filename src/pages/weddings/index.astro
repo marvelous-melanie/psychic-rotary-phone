@@ -24,20 +24,23 @@ const ogImage = await ogImageUrl(cards[0].photo.image, Astro.site);
 
   <section class="bg-forest px-4 pb-12 md:px-10 md:pb-20">
     <h2 class="mb-12 text-center text-[clamp(2rem,4.5vw,3.4rem)] leading-none text-cream md:mb-16">Selected weddings</h2>
-    <ul class="mx-auto flex max-w-5xl flex-col items-center gap-12 md:gap-20">
+    <ul class="mx-auto grid max-w-6xl grid-cols-1 gap-12 md:grid-cols-2 md:gap-10">
       {
         cards.map((w, i) => (
-          <li class="photo-reveal flex w-full justify-center">
-            <a href={withBase(`/weddings/${w.slug}/`)} class="group block bg-[#fbfaf6] p-3 text-forest shadow-xl md:p-6">
+          <li class="photo-reveal">
+            <a
+              href={withBase(`/weddings/${w.slug}/`)}
+              class="group block h-full bg-[#fbfaf6] p-3 text-forest shadow-xl transition-transform duration-300 hover:-translate-y-1 md:p-5"
+            >
               <span class="block px-1 pb-4 pt-1 text-center md:pb-5">
                 <span class="block font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-tight group-hover:text-moss">{w.names}</span>
               </span>
               <Image
                 src={w.photo.image}
                 alt={w.photo.alt}
-                widths={[640, 960, 1400, 2000]}
-                sizes="(min-width: 1104px) 1024px, 100vw"
-                class="block h-auto max-h-[calc(92vh-9rem)] w-auto max-w-full"
+                widths={[480, 720, 1080, 1400]}
+                sizes="(min-width: 1152px) 540px, (min-width: 768px) 46vw, 100vw"
+                class="block aspect-[4/5] w-full object-cover"
                 loading={i === 0 ? 'eager' : 'lazy'}
               />
               <span class="mt-4 block text-center text-sm font-bold uppercase tracking-[0.14em] text-moss md:mt-5">See the wedding &rarr;</span>

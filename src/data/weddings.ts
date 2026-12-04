@@ -16,7 +16,7 @@ export const weddings: Wedding[] = [
     names: 'Christina & Raiem',
     slug: 'christina-raiem',
     folder: 'wedding-garden-arch',
-    cover: '0007-first-kiss-under-a-white-floral-arch.jpg',
+    cover: '0008-bride-laughing-during-the-first-dance.jpg',
   },
   {
     names: 'Ben & Jenny',
