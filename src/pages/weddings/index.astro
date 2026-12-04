@@ -18,10 +18,7 @@ const ogImage = await ogImageUrl(cards[0].photo.image, Astro.site);
   description="Wedding photography from Elm City Photography, a New Haven, CT studio covering weddings across Connecticut. See full wedding days, from getting ready to the last dance."
   image={ogImage}
 >
-  <PageHero
-    eyebrow="Wedding portfolio"
-    title="Wedding photographer in New Haven and across Connecticut"
-  >
+  <PageHero eyebrow="Wedding portfolio" title="Wedding photographer in New Haven and across Connecticut">
     <Breadcrumbs items={[{ label: 'Weddings', href: '/weddings/' }]} />
   </PageHero>
 

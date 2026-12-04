@@ -8,7 +8,7 @@ const isActive = (path: string) => (withBase(path).replace(/\/$/, '') || '/') ==
 
 type NavLink = { href: string; label: string; children?: { href: string; label: string; mobileLabel?: string }[] };
 
-const links: NavLink[] = [
+const leftLinks: NavLink[] = [
   { href: '/', label: 'Home' },
   {
     href: '/weddings/',
@@ -26,18 +26,22 @@ const links: NavLink[] = [
       { href: '/engagement-pricing/', label: 'Engagements', mobileLabel: 'Engagement pricing' },
     ],
   },
+];
+
+const rightLinks: NavLink[] = [
   { href: '/about/', label: 'About' },
   { href: '/wildlife/', label: 'Wildlife' },
   { href: '/contact/', label: 'Book with us' },
 ];
+const links = [...leftLinks, ...rightLinks];
 ---
 
 <header class="relative z-50 bg-forest text-cream" id="site-header">
   <div class="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-6 px-5 py-4 md:px-10 md:py-5 lg:grid-cols-[1fr_auto_1fr]">
-    <!-- Left: all nav links (desktop) -->
+    <!-- Left: first half of the nav links (desktop) -->
     <nav aria-label="Primary" class="hidden lg:block">
-      <ul class="flex items-center gap-6 text-[0.8rem] font-bold uppercase tracking-[0.14em] xl:gap-8">
-        <NavItems links={links} />
+      <ul class="flex items-center justify-end gap-6 text-[0.8rem] font-bold uppercase tracking-[0.14em] xl:gap-8">
+        <NavItems links={leftLinks} />
       </ul>
     </nav>
 
@@ -50,8 +54,13 @@ const links: NavLink[] = [
       <Wordmark class="h-14 w-auto md:h-[4.5rem]" />
     </a>
 
-    <!-- Right: menu toggle (mobile) -->
-    <div class="flex items-center justify-end">
+    <!-- Right: second half of the nav links (desktop), menu toggle (mobile) -->
+    <div class="flex items-center justify-end lg:justify-start">
+      <nav aria-label="Secondary" class="hidden lg:block">
+        <ul class="flex items-center gap-6 text-[0.8rem] font-bold uppercase tracking-[0.14em] xl:gap-8">
+          <NavItems links={rightLinks} />
+        </ul>
+      </nav>
       <button
         id="mobile-menu-toggle"
         type="button"
