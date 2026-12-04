@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { withBase } from '../../lib/paths';
+import { getGalleryImage } from '../../lib/galleries';
+import { ogImageUrl } from '../../lib/seo';
+import { weddings } from '../../data/weddings';
+
+const cards = weddings.map((w) => ({ ...w, photo: getGalleryImage(w.folder, w.cover) }));
+const ogImage = await ogImageUrl(cards[0].photo.image, Astro.site);
+---
+
+<BaseLayout
+  title="Connecticut Wedding Photographer | New Haven CT | Elm City Photography"
+  description="Wedding photography from Elm City Photography, a New Haven, CT studio covering weddings across Connecticut. See full wedding days, from getting ready to the last dance."
+  image={ogImage}
+>
+  <PageHero
+    eyebrow="Wedding portfolio"
+    title="Wedding photographer in New Haven and across Connecticut"
+    intro="We photograph wedding days as they happen, from getting ready to the first dance. Each wedding below follows one couple's day in order."
+  >
+    <Breadcrumbs items={[{ label: 'Weddings', href: '/weddings/' }]} />
+  </PageHero>
+
+  <section class="bg-forest px-4 pb-12 md:px-10 md:pb-20">
+    <h2 class="mb-12 text-center text-[clamp(2rem,4.5vw,3.4rem)] leading-none text-cream md:mb-16">Selected weddings</h2>
+    <ul class="mx-auto flex max-w-5xl flex-col items-center gap-12 md:gap-20">
+      {
+        cards.map((w, i) => (
+          <li class="photo-reveal flex w-full justify-center">
+            <a href={withBase(`/weddings/${w.slug}/`)} class="group block bg-[#fbfaf6] p-3 text-forest shadow-xl md:p-6">
+              <span class="block px-1 pb-4 pt-1 text-center md:pb-5">
+                <span class="block font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-tight group-hover:text-moss">{w.names}</span>
+              </span>
+              <Image
+                src={w.photo.image}
+                alt={w.photo.alt}
+                widths={[640, 960, 1400, 2000]}
+                sizes="(min-width: 1104px) 1024px, 100vw"
+                class="block h-auto max-h-[calc(92vh-9rem)] w-auto max-w-full"
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+              <span class="mt-4 block text-center text-sm font-bold uppercase tracking-[0.14em] text-moss md:mt-5">See the wedding &rarr;</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <CtaBand
+    class="!mt-0 border-t border-cream/10"
+    title="Let's talk about your day."
+    body="Packages start at $1,400, with travel anywhere in Connecticut included. Tell us your date and we'll get back to you within 48 hours."
+    secondary={{ href: '/wedding-pricing/', label: 'Wedding pricing' }}
+  />
+</BaseLayout>

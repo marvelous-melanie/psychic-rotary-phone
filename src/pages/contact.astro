@@ -5,11 +5,16 @@ import { Instagram, Mail } from 'lucide-astro';
 const field =
   'w-full rounded-2xl border-2 border-transparent bg-paper px-5 py-3.5 text-ink placeholder-ink/40 outline-none transition-colors focus:border-moss';
 const label = 'mb-2 block text-sm font-bold text-forest';
+import { ogImageUrl } from '../lib/seo';
+import ogPhoto from '../assets/galleries/wedding-garden-arch/0008-bride-laughing-during-the-first-dance.jpg';
+
+const ogImage = await ogImageUrl(ogPhoto, Astro.site);
 ---
 
 <BaseLayout
   title="Contact | Book a Session in New Haven CT | Elm City Photography"
   description="Get in touch with Elm City Photography about your wedding, engagement, or proposal in New Haven, CT. We reply within 48 hours."
+  image={ogImage}
 >
   <section class="px-5 pb-8 pt-12 md:px-10 md:pt-16">
     <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">

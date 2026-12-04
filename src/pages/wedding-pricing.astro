@@ -7,11 +7,16 @@ import CtaBand from '../components/CtaBand.astro';
 import PricingFaq from '../components/PricingFaq.astro';
 import { weddingFaq } from '../data/faq';
 import { wedding } from '../data/pricing';
+import { ogImageUrl } from '../lib/seo';
+import ogPhoto from '../assets/galleries/wedding-garden-arch/0007-first-kiss-under-a-white-floral-arch.jpg';
+
+const ogImage = await ogImageUrl(ogPhoto, Astro.site);
 ---
 
 <BaseLayout
   title="Wedding Pricing | New Haven CT | Elm City Photography"
   description="Wedding photography packages from Elm City Photography in New Haven, CT. Cinematic, documentary coverage from $1,400, with travel anywhere in Connecticut included."
+  image={ogImage}
 >
   <section class="px-5 pt-20 md:px-10 md:pt-24">
     <div class="mx-auto max-w-6xl">
@@ -43,5 +48,5 @@ import { wedding } from '../data/pricing';
 
   <PricingFaq items={weddingFaq} />
 
-  <CtaBand title="Let's talk about your day." secondary={{ href: '/engagement-pricing/', label: 'Engagement pricing' }} />
+  <CtaBand title="Let's talk about your day." secondary={{ href: '/weddings/', label: 'See our weddings' }} />
 </BaseLayout>

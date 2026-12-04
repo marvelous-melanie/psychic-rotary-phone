@@ -1,0 +1,65 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoColumn from '../../components/PhotoColumn.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getGalleryImage, getGalleryImages } from '../../lib/galleries';
+import { ogImageUrl } from '../../lib/seo';
+import { weddings, type Wedding } from '../../data/weddings';
+
+export function getStaticPaths() {
+  return weddings.map((wedding) => ({ params: { slug: wedding.slug }, props: { wedding } }));
+}
+
+interface Props {
+  wedding: Wedding;
+}
+
+const { wedding } = Astro.props;
+const photos = getGalleryImages(wedding.folder);
+const ogImage = await ogImageUrl(getGalleryImage(wedding.folder, wedding.cover).image, Astro.site);
+const description = `${wedding.names}'s wedding day, from getting ready to the celebration, photographed by Elm City Photography, a New Haven wedding photographer covering weddings across Connecticut.`;
+
+const media = await Promise.all(
+  photos.map(async (p) => {
+    const img = await getImage({ src: p.image, width: 1600, format: 'jpg', quality: 80 });
+    return { '@type': 'ImageObject', contentUrl: new URL(img.src, Astro.site).toString(), description: p.alt };
+  }),
+);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: `${wedding.names} wedding`,
+  description,
+  url: new URL(Astro.url.pathname, Astro.site).toString(),
+  image: ogImage,
+  creator: { '@id': 'https://elmcityphotography.com/#business' },
+  associatedMedia: media,
+};
+---
+
+<BaseLayout title={`${wedding.names} | Wedding Photos | Elm City Photography`} {description} image={ogImage}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+
+  <PageHero eyebrow="Wedding" title={wedding.names} intro="Their wedding day as it happened, photographed by Elm City Photography.">
+    <Breadcrumbs
+      items={[
+        { label: 'Weddings', href: '/weddings/' },
+        { label: wedding.names, href: `/weddings/${wedding.slug}/` },
+      ]}
+    />
+  </PageHero>
+
+  <section class="bg-forest px-4 pb-12 md:px-10 md:pb-20">
+    <PhotoColumn {photos} eagerFirst />
+  </section>
+
+  <CtaBand
+    class="!mt-0 border-t border-cream/10"
+    title="Let's talk about your day."
+    body="Tell us about your wedding and we'll get back to you within 48 hours."
+    secondary={{ href: '/wedding-pricing/', label: 'Wedding pricing' }}
+  />
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+// Visible breadcrumb trail plus matching BreadcrumbList structured data. The last item is the current page.
+interface Props {
+  items: { label: string; href: string }[];
+}
+
+import { withBase } from '../lib/paths';
+
+const { items } = Astro.props;
+const all = [{ label: 'Home', href: '/' }, ...items];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.label,
+    item: new URL(withBase(item.href), Astro.site).toString(),
+  })),
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+<nav aria-label="Breadcrumb" class="mt-6 text-sm text-cream/70">
+  <ol class="flex flex-wrap items-center justify-center gap-2">
+    {
+      all.map((item, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {i === all.length - 1 ? (
+            <span aria-current="page">{item.label}</span>
+          ) : (
+            <a href={withBase(item.href)} class="underline decoration-cream/30 underline-offset-4 hover:text-gold">
+              {item.label}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
