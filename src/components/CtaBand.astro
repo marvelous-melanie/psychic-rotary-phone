@@ -23,10 +23,12 @@ const {
   <p class="mx-auto mt-5 max-w-md text-lg leading-relaxed text-cream/80">{body}</p>
   <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
     <a href={withBase('/contact/')} class="btn-pill btn-gold">{label}</a>
-    {secondary && (
-      <a href={withBase(secondary.href)} class="btn-pill border-2 border-cream/40 text-cream hover:border-cream">
-        {secondary.label}
-      </a>
-    )}
+    {
+      secondary && (
+        <a href={withBase(secondary.href)} class="btn-pill border-2 border-cream/40 text-cream hover:border-cream">
+          {secondary.label}
+        </a>
+      )
+    }
   </div>
 </section>

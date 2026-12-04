@@ -8,10 +8,7 @@ export type GalleryImage = {
   alt: string;
 };
 
-const imageModules = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/galleries/**/*.{jpg,jpeg,png,webp,avif}',
-  { eager: true },
-);
+const imageModules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/galleries/**/*.{jpg,jpeg,png,webp,avif}', { eager: true });
 
 function filenameFromPath(path: string) {
   return path.split('/').at(-1) ?? path;

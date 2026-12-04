@@ -51,7 +51,8 @@ export const wedding: Pkg[] = [
     name: 'The Story',
     price: '$2,200',
     tagline: 'Our most complete wedding experience.',
-    description: 'Full wedding day coverage with a second photographer, because the best moments happen in two places at once. Includes an engagement session to get comfortable in front of the camera before the big day.',
+    description:
+      'Full wedding day coverage with a second photographer, because the best moments happen in two places at once. Includes an engagement session to get comfortable in front of the camera before the big day.',
     items: [
       '8 hours of coverage',
       '2nd photographer included',

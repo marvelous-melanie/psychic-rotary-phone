@@ -34,7 +34,11 @@ const links: NavLink[] = [
     </nav>
 
     <!-- Center: wordmark -->
-    <a href={withBase('/')} class="justify-self-center transition-opacity hover:opacity-90 max-lg:col-start-1 max-lg:justify-self-start" aria-label="Elm City Photography home">
+    <a
+      href={withBase('/')}
+      class="justify-self-center transition-opacity hover:opacity-90 max-lg:col-start-1 max-lg:justify-self-start"
+      aria-label="Elm City Photography home"
+    >
       <Wordmark class="h-14 w-auto md:h-[4.5rem]" />
     </a>
 
@@ -48,11 +52,32 @@ const links: NavLink[] = [
         aria-controls="mobile-nav"
         class="flex h-11 w-11 items-center justify-center rounded-full bg-cream/10 text-cream transition-colors hover:bg-cream/20 lg:hidden"
       >
-        <svg id="icon-hamburger" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="3" y1="7" x2="19" y2="7" /><line x1="3" y1="15" x2="19" y2="15" />
+        <svg
+          id="icon-hamburger"
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="3" y1="7" x2="19" y2="7"></line><line x1="3" y1="15" x2="19" y2="15"></line>
         </svg>
-        <svg id="icon-close" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="hidden">
-          <line x1="5" y1="5" x2="17" y2="17" /><line x1="17" y1="5" x2="5" y2="17" />
+        <svg
+          id="icon-close"
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          class="hidden"
+        >
+          <line x1="5" y1="5" x2="17" y2="17"></line><line x1="17" y1="5" x2="5" y2="17"></line>
         </svg>
       </button>
     </div>
@@ -61,17 +86,21 @@ const links: NavLink[] = [
   <!-- Mobile panel -->
   <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden border-t border-cream/10 lg:hidden">
     <ul class="space-y-1 px-5 py-6">
-      {links.flatMap((link) => link.children?.map((c) => ({ href: c.href, label: c.mobileLabel ?? c.label })) ?? [link]).map((link) => (
-        <li>
-          <a
-            href={withBase(link.href)}
-            aria-current={isActive(link.href) ? 'page' : undefined}
-            class:list={['font-display block py-2 text-3xl', isActive(link.href) ? 'text-gold' : 'text-cream hover:text-gold']}
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
+      {
+        links
+          .flatMap((link) => link.children?.map((c) => ({ href: c.href, label: c.mobileLabel ?? c.label })) ?? [link])
+          .map((link) => (
+            <li>
+              <a
+                href={withBase(link.href)}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                class:list={['font-display block py-2 text-3xl', isActive(link.href) ? 'text-gold' : 'text-cream hover:text-gold']}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+      }
     </ul>
   </nav>
 </header>

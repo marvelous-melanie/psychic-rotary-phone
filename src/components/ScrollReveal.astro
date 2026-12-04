@@ -7,17 +7,7 @@
 <script>
   // Blocks that fade in as one unit. Only the outermost match is used, so a grid card fades
   // as a whole instead of its heading and paragraph separately.
-  const SELECTOR = [
-    '[id^="gallery-"] a',
-    '.grid > *',
-    'li',
-    'h1', 'h2', 'h3',
-    'p',
-    'form',
-    'figure',
-    'img',
-    '.btn-pill',
-  ].join(',');
+  const SELECTOR = ['[id^="gallery-"] a', '.grid > *', 'li', 'h1', 'h2', 'h3', 'p', 'form', 'figure', 'img', '.btn-pill'].join(',');
 
   function initReveal() {
     (document as any)._revealIO?.disconnect();
@@ -53,7 +43,11 @@
           img.addEventListener('load', go, { once: true });
           img.addEventListener('error', go, { once: true });
         });
-        play(entering.filter((el) => !pending.includes(el)), 80, 5);
+        play(
+          entering.filter((el) => !pending.includes(el)),
+          80,
+          5,
+        );
       },
       { rootMargin: '0px 0px -6% 0px', threshold: 0.08 },
     );
@@ -73,18 +67,18 @@
     els
       .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left)
       .forEach((el, i) => {
-            el.style.setProperty('--reveal-delay', `${offset + Math.min(i, cap) * step}ms`);
-            el.classList.add('is-in');
-            // Hand the element back to its own styles (hover transitions etc.) once it has settled.
-            const done = (e: TransitionEvent) => {
-              if (e.target !== el || e.propertyName !== 'transform') return;
-              el.removeEventListener('transitionend', done);
-              el.removeAttribute('data-reveal');
-              el.classList.add('revealed');
-              el.classList.remove('is-in');
-              el.style.removeProperty('--reveal-delay');
-            };
-            el.addEventListener('transitionend', done);
+        el.style.setProperty('--reveal-delay', `${offset + Math.min(i, cap) * step}ms`);
+        el.classList.add('is-in');
+        // Hand the element back to its own styles (hover transitions etc.) once it has settled.
+        const done = (e: TransitionEvent) => {
+          if (e.target !== el || e.propertyName !== 'transform') return;
+          el.removeEventListener('transitionend', done);
+          el.removeAttribute('data-reveal');
+          el.classList.add('revealed');
+          el.classList.remove('is-in');
+          el.style.removeProperty('--reveal-delay');
+        };
+        el.addEventListener('transitionend', done);
       });
   }
 

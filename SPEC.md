@@ -5,6 +5,7 @@
 Build a fast, responsive, static photography portfolio for wedding, engagement, and portrait work. The site should be visually polished, image-forward, easy to update by adding photos to the repository, and deployable to GitHub Pages without a backend.
 
 **Primary goals:**
+
 - Static deployment to GitHub Pages.
 - Images stored in the repository under `src/assets`.
 - Beautiful responsive galleries with optimized images.
@@ -13,6 +14,7 @@ Build a fast, responsive, static photography portfolio for wedding, engagement, 
 - Maintainable architecture that does not require a CMS at launch.
 
 **Non-goals for v1:**
+
 - Client galleries / proofing.
 - Password-protected downloads.
 - E-commerce or print ordering.
@@ -24,32 +26,40 @@ Build a fast, responsive, static photography portfolio for wedding, engagement, 
 ## 2. Recommended Stack
 
 ### Core Framework
+
 Use **Astro** as the static site generator.
 
 **Why:**
+
 - It outputs static HTML/CSS/JS suitable for GitHub Pages.
 - It is excellent for content-heavy marketing and portfolio sites.
 - It supports file-based routing, Markdown/MDX content, type-safe content collections, and build-time image optimization.
 - It avoids shipping a large React bundle unless specific interactive islands need it.
 
 ### Language
+
 Use **TypeScript**.
 
 **Why:**
+
 - Gallery metadata, image manifests, and route generation benefit from type safety.
 - TypeScript catches broken gallery data before deployment.
 
 ### Styling
+
 Use **Tailwind CSS v4** through the official Vite plugin.
 
 **Why:**
+
 - Fast iteration for responsive layouts.
 - Easy to build custom, polished portfolio layouts.
 - Works well with Astro components.
 - Avoids maintaining a large hand-written CSS system.
 
 ### Image Rendering
+
 Use Astro's built-in `astro:assets` package:
+
 - `<Image />` for simple optimized images.
 - `<Picture />` for AVIF/WebP/fallback responsive images.
 - `getImage()` when a component needs a generated URL for a lightbox-size image.
@@ -57,16 +67,20 @@ Use Astro's built-in `astro:assets` package:
 Store optimized exports from Lightroom in `src/assets/galleries/...`, not in `public/`, because `public/` files are copied as-is and bypass build-time optimization.
 
 ### Gallery Lightbox
+
 Use **PhotoSwipe**.
 
 **Why:**
+
 - Mature image lightbox.
 - Good touch support.
 - Supports zooming, keyboard navigation, and progressive enhancement.
 - Requires image dimensions, which Astro image metadata provides.
 
 ### Animation Strategy
+
 Use mostly CSS and Astro-native features:
+
 - Astro View Transitions for page-to-page polish.
 - CSS transitions for hover states and image reveal.
 - A tiny IntersectionObserver utility for scroll-reveal effects only if needed.
@@ -77,27 +91,32 @@ Use mostly CSS and Astro-native features:
 ## 3. Package List
 
 Install the core project:
+
 ```bash
 npm create astro@latest elm-city-photography
 cd elm-city-photography
 ```
 
 Install runtime/build dependencies:
+
 ```bash
 npm install @astrojs/mdx @astrojs/sitemap photoswipe lucide-astro tailwindcss @tailwindcss/vite
 ```
 
 Install development quality tools:
+
 ```bash
 npm install -D typescript @astrojs/check prettier prettier-plugin-astro eslint eslint-plugin-astro
 ```
 
 Optional later additions:
+
 ```bash
 npm install -D @playwright/test
 ```
 
 Recommended `.nvmrc`:
+
 ```txt
 22.12.0
 ```
@@ -107,12 +126,14 @@ Recommended `.nvmrc`:
 ## 4. High-Level Architecture
 
 The site is a static Astro app with four layers:
+
 - **Pages** — route-level files in `src/pages`.
 - **Layouts** — shared page shells in `src/layouts`.
 - **Components** — reusable UI pieces in `src/components`.
 - **Content + assets** — gallery metadata in `src/content/galleries` and image files in `src/assets/galleries`.
 
 **Recommended data flow:**
+
 ```
 src/content/galleries/*.mdx
         │
@@ -194,6 +215,7 @@ public/
 ```
 
 **Rule of thumb:**
+
 - Put optimized photography files in `src/assets/galleries`.
 - Put favicons, robots, static PDFs, and custom-domain files in `public`.
 - Do not put portfolio images in `public` unless you intentionally want no optimization.
@@ -205,27 +227,29 @@ public/
 Each gallery gets one MDX file in `src/content/galleries`.
 
 **Example:** `src/content/galleries/gabby-ruben-engagement.mdx`
+
 ```mdx
 ---
-title: "Gabby & Ruben Engagement"
-type: "engagement"
-date: "2026-06-01"
-location: "New Haven, CT"
-cover: "0001-cover.jpg"
+title: 'Gabby & Ruben Engagement'
+type: 'engagement'
+date: '2026-06-01'
+location: 'New Haven, CT'
+cover: '0001-cover.jpg'
 featured: true
 order: 10
 tags:
   - engagement
   - golden hour
   - new haven
-description: "A golden-hour engagement session in New Haven."
-seoDescription: "Engagement photography session in New Haven, Connecticut by Elm City Photography."
+description: 'A golden-hour engagement session in New Haven.'
+seoDescription: 'Engagement photography session in New Haven, Connecticut by Elm City Photography.'
 ---
 
 Optional story text can go here if you want gallery pages to include a short narrative.
 ```
 
 **Recommended schema:** `src/content.config.ts`
+
 ```ts
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
@@ -258,11 +282,13 @@ export const collections = { galleries };
 ## 7. Image Organization and Naming
 
 Use one folder per gallery:
+
 ```
 src/assets/galleries/<gallery-slug>/
 ```
 
 Use sortable filenames:
+
 ```
 0001-cover.jpg
 0002-ceremony-wide.jpg
@@ -271,6 +297,7 @@ Use sortable filenames:
 ```
 
 **Export recommendations before committing:**
+
 - Color space: sRGB.
 - Format: JPEG for photos.
 - Long edge: usually 2400–3000 px.
@@ -294,10 +321,7 @@ export type GalleryImage = {
   alt: string;
 };
 
-const imageModules = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/galleries/**/*.{jpg,jpeg,png,webp,avif}',
-  { eager: true },
-);
+const imageModules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/galleries/**/*.{jpg,jpeg,png,webp,avif}', { eager: true });
 
 function filenameFromPath(path: string) {
   return path.split('/').at(-1) ?? path;
@@ -338,6 +362,7 @@ export function getGalleryCover(slug: string, coverFilename: string) {
 ## 9. Routes and Pages
 
 ### Homepage: `src/pages/index.astro`
+
 - Hero image.
 - Short positioning statement.
 - Featured galleries.
@@ -345,26 +370,32 @@ export function getGalleryCover(slug: string, coverFilename: string) {
 - Contact CTA.
 
 ### Category pages
+
 Files:
+
 ```
 src/pages/weddings.astro
 src/pages/engagements.astro
 ```
 
 Purpose:
+
 - Filter galleries by `type`.
 - Show category-specific copy.
 - Use a gallery card grid.
 
 ### Gallery detail pages
+
 File: `src/pages/galleries/[slug].astro`
 
 Responsibilities:
+
 - Generate static pages from the `galleries` content collection.
 - Load images from `src/assets/galleries/<slug>`.
 - Render title, location, date, story text, gallery grid, and contact CTA.
 
 **Example route shell:**
+
 ```astro
 ---
 import { getCollection, render } from 'astro:content';
@@ -406,6 +437,7 @@ const images = getGalleryImages(gallery.id);
 ## 10. Gallery Component Requirements
 
 `LightboxGallery.astro` should:
+
 - Render a responsive masonry-like grid.
 - Use Astro `<Picture />` for AVIF/WebP/fallback output.
 - Lazy-load below-the-fold images.
@@ -415,6 +447,7 @@ const images = getGalleryImages(gallery.id);
 - Initialize PhotoSwipe only on pages with galleries.
 
 **Example component pattern:**
+
 ```astro
 ---
 import { Picture, getImage } from 'astro:assets';
@@ -442,26 +475,28 @@ const prepared = await Promise.all(
 ---
 
 <div id={`gallery-${galleryId}`} class="mx-auto max-w-7xl columns-1 gap-4 px-4 pb-20 sm:columns-2 lg:columns-3">
-  {prepared.map((item, index) => (
-    <a
-      href={item.lightbox.src}
-      data-pswp-width={item.lightbox.attributes.width}
-      data-pswp-height={item.lightbox.attributes.height}
-      class="mb-4 block break-inside-avoid overflow-hidden rounded-xl bg-neutral-100"
-      aria-label={`Open image: ${item.alt}`}
-    >
-      <Picture
-        src={item.image}
-        formats={['avif', 'webp']}
-        widths={[480, 768, 1024, 1440]}
-        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        alt={item.alt}
-        loading={index < 6 ? 'eager' : 'lazy'}
-        decoding="async"
-        class="h-auto w-full transition duration-500 hover:scale-[1.02]"
-      />
-    </a>
-  ))}
+  {
+    prepared.map((item, index) => (
+      <a
+        href={item.lightbox.src}
+        data-pswp-width={item.lightbox.attributes.width}
+        data-pswp-height={item.lightbox.attributes.height}
+        class="mb-4 block break-inside-avoid overflow-hidden rounded-xl bg-neutral-100"
+        aria-label={`Open image: ${item.alt}`}
+      >
+        <Picture
+          src={item.image}
+          formats={['avif', 'webp']}
+          widths={[480, 768, 1024, 1440]}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          alt={item.alt}
+          loading={index < 6 ? 'eager' : 'lazy'}
+          decoding="async"
+          class="h-auto w-full transition duration-500 hover:scale-[1.02]"
+        />
+      </a>
+    ))
+  }
 </div>
 
 <script>
@@ -495,8 +530,9 @@ const prepared = await Promise.all(
 Use Tailwind for layout and utility styling, but define brand-level tokens in `src/styles/global.css`.
 
 **Example:**
+
 ```css
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
@@ -527,6 +563,7 @@ body {
 ```
 
 **Design direction:**
+
 - Neutral warm background.
 - Generous whitespace.
 - Large editorial typography.
@@ -539,12 +576,15 @@ body {
 ## 12. Animation Requirements
 
 ### Tier 1: Always on
+
 - Button hover transitions.
 - Image hover scale, very subtle.
 - Header link underline transitions.
 
 ### Tier 2: Page transitions
+
 Enable Astro View Transitions in the base layout or head component.
+
 ```astro
 ---
 import { ClientRouter } from 'astro:transitions';
@@ -554,11 +594,13 @@ import { ClientRouter } from 'astro:transitions';
 ```
 
 Use sparingly:
+
 ```astro
 <img transition:name="hero-image" />
 ```
 
 ### Tier 3: Scroll reveal
+
 Only add scroll reveal if the site still feels static after the main layout is built. Use a tiny custom IntersectionObserver utility rather than a heavy animation framework.
 
 Do not animate every image in a large gallery.
@@ -568,6 +610,7 @@ Do not animate every image in a large gallery.
 ## 13. Astro Configuration
 
 **Example `astro.config.mjs` for a GitHub project page:**
+
 ```js
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
@@ -590,6 +633,7 @@ export default defineConfig({
 ```
 
 **For a custom domain such as `elmcityphotography.com`:**
+
 ```js
 export default defineConfig({
   site: 'https://elmcityphotography.com',
@@ -610,6 +654,7 @@ export default defineConfig({
 ## 14. GitHub Pages Path Helper
 
 `src/lib/paths.ts`:
+
 ```ts
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -626,6 +671,7 @@ export function withBase(path: string) {
 Use GitHub Actions rather than committing the built `dist` folder.
 
 `.github/workflows/deploy.yml`:
+
 ```yaml
 name: Deploy to GitHub Pages
 
@@ -690,6 +736,7 @@ jobs:
 Create `src/components/Seo.astro` and use it in `BaseLayout.astro`.
 
 Every page should define:
+
 - `<title>`
 - Meta description.
 - Canonical URL.
@@ -703,6 +750,7 @@ For gallery pages, use the gallery cover as the social sharing image.
 ## 18. Accessibility Requirements
 
 **Minimum requirements:**
+
 - Every image must have meaningful alt text or empty alt text if purely decorative.
 - Lightbox must be keyboard usable.
 - Visible focus states.
@@ -713,6 +761,7 @@ For gallery pages, use the gallery cover as the social sharing image.
 - Include a skip link.
 
 **Photography-specific alt guidance:**
+
 - Portfolio grid alt text can be concise.
 - Do not over-describe every image in a repetitive way.
 - Use captions only where they add useful context.
@@ -722,12 +771,14 @@ For gallery pages, use the gallery cover as the social sharing image.
 ## 19. Performance Requirements
 
 **Target budgets:**
+
 - Homepage JavaScript: under 100 KB gzipped if possible.
 - Gallery pages: PhotoSwipe should load only on gallery pages.
 - Largest Contentful Paint image: eager load with proper dimensions.
 - Below-fold gallery images: lazy load.
 
 **Implementation rules:**
+
 - Use `<Picture />` for portfolio images.
 - Use `widths` and `sizes` intentionally.
 - Limit lightbox image width to about 2400 px.
@@ -739,6 +790,7 @@ For gallery pages, use the gallery cover as the social sharing image.
 ## 20. Content Update Workflow
 
 To add a new gallery:
+
 1. Export web-ready images from Lightroom.
 2. Create a folder: `src/assets/galleries/<new-gallery-slug>/`
 3. Add sorted image files: `0001-cover.jpg`, `0002-detail.jpg`, etc.
@@ -752,6 +804,7 @@ To add a new gallery:
 ## 21. Future Upgrade Path
 
 **Good v2 additions:**
+
 - A real contact form via a static form provider.
 - Pagefind for static search if the site grows.
 - Blog/journal posts for SEO.
@@ -767,6 +820,7 @@ Do not add these in v1 unless they solve an immediate problem.
 ## 22. Architecture Decision Summary
 
 **Use:**
+
 - Astro for the static site.
 - TypeScript for safety.
 - Tailwind CSS v4 for styling.
@@ -778,6 +832,7 @@ Do not add these in v1 unless they solve an immediate problem.
 - GitHub Actions with `withastro/action` for GitHub Pages deployment.
 
 **Avoid in v1:**
+
 - Next.js.
 - A CMS.
 - Heavy React animation libraries.

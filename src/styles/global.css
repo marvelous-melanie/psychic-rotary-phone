@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
@@ -29,59 +29,61 @@ body {
 }
 
 @layer components {
-/* Chunky, soft display serif in the spirit of a vintage sign */
-.font-display,
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 100, 'opsz' 144;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
+  /* Chunky, soft display serif in the spirit of a vintage sign */
+  .font-display,
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-variation-settings:
+      'SOFT' 100,
+      'opsz' 144;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
 
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
 
-/* Pill buttons */
-.btn-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 1.1rem 2.5rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  transition:
-    background-color 0.2s,
-    color 0.2s,
-    transform 0.2s;
-}
-.btn-pill:hover {
-  transform: translateY(-1px);
-}
-.btn-dark {
-  background: var(--color-forest);
-  color: var(--color-cream);
-}
-.btn-dark:hover {
-  background: var(--color-forest-2);
-}
-.btn-gold {
-  background: var(--color-gold);
-  color: var(--color-forest);
-}
-.btn-gold:hover {
-  background: var(--color-cream);
-}
+  /* Pill buttons */
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 1.1rem 2.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.2s;
+  }
+  .btn-pill:hover {
+    transform: translateY(-1px);
+  }
+  .btn-dark {
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+  .btn-dark:hover {
+    background: var(--color-forest-2);
+  }
+  .btn-gold {
+    background: var(--color-gold);
+    color: var(--color-forest);
+  }
+  .btn-gold:hover {
+    background: var(--color-cream);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -97,6 +99,8 @@ h3 {
 
 /* Crisper ampersand inside Fraunces headlines (text optical size, no softening) */
 .amp {
-  font-variation-settings: 'SOFT' 0, 'opsz' 9;
+  font-variation-settings:
+    'SOFT' 0,
+    'opsz' 9;
   font-weight: 600;
 }
