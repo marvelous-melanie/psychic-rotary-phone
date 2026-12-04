@@ -1,0 +1,176 @@
+---
+// Masonry grid of matted photos on forest; clicking one opens it full size, matted, in a lightbox.
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+
+interface Props {
+  photos: { image: ImageMetadata; alt: string }[];
+}
+
+const { photos } = Astro.props;
+const large = await Promise.all(photos.map((p) => getImage({ src: p.image, width: Math.min(2000, p.image.width), format: 'webp' })));
+---
+
+<ul class="photo-grid mx-auto max-w-7xl columns-1 gap-5 sm:columns-2 md:gap-7 lg:columns-3">
+  {
+    photos.map((img, i) => (
+      <li class="photo-reveal mb-5 break-inside-avoid md:mb-7">
+        <button
+          type="button"
+          class="block w-full cursor-zoom-in bg-[#fbfaf6] p-2 shadow-xl transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:p-3"
+          data-full={large[i].src}
+          data-index={i}
+          aria-label={`Open photo: ${img.alt}`}
+        >
+          <Image
+            src={img.image}
+            alt={img.alt}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
+            class="block h-auto w-full"
+            loading={i < 3 ? 'eager' : 'lazy'}
+          />
+        </button>
+      </li>
+    ))
+  }
+</ul>
+
+<dialog
+  id="photo-lightbox"
+  aria-label="Photo viewer"
+  class="m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-[#0d1611]/90 backdrop:backdrop-blur-sm"
+>
+  <div class="lightbox-stage flex h-full w-full items-center justify-center p-4 md:p-12">
+    <div class="bg-[#fbfaf6] p-3 shadow-[0_30px_80px_rgba(0,0,0,0.55)] md:p-6">
+      <img
+        id="lightbox-img"
+        alt=""
+        class="block h-auto max-h-[calc(100vh-7rem)] w-auto max-w-[calc(100vw-4rem)] md:max-h-[calc(100vh-9rem)] md:max-w-[calc(100vw-12rem)]"
+      />
+    </div>
+  </div>
+  <button
+    type="button"
+    data-lightbox="close"
+    aria-label="Close"
+    class="fixed right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-cream/10 text-cream hover:bg-cream/20 md:right-6 md:top-6"
+  >
+    <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"
+      ><line x1="5" y1="5" x2="17" y2="17"></line><line x1="17" y1="5" x2="5" y2="17"></line></svg
+    >
+  </button>
+  <button
+    type="button"
+    data-lightbox="prev"
+    aria-label="Previous photo"
+    class="fixed left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 text-cream hover:bg-cream/20 md:left-6 md:flex"
+  >
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"></path></svg
+    >
+  </button>
+  <button
+    type="button"
+    data-lightbox="next"
+    aria-label="Next photo"
+    class="fixed right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-cream/10 text-cream hover:bg-cream/20 md:right-6 md:flex"
+  >
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"><path d="M7.5 4l6 6-6 6"></path></svg
+    >
+  </button>
+</dialog>
+
+<script>
+  function initLightbox() {
+    (document as any)._lightboxAC?.abort();
+    const ac = new AbortController();
+    (document as any)._lightboxAC = ac;
+    const { signal } = ac;
+
+    const dialog = document.getElementById('photo-lightbox') as HTMLDialogElement | null;
+    const img = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('.photo-grid [data-full]'));
+    if (!dialog || !img || thumbs.length === 0) return;
+
+    let current = 0;
+    const show = (i: number) => {
+      current = (i + thumbs.length) % thumbs.length;
+      const thumb = thumbs[current];
+      img.src = thumb.dataset.full ?? '';
+      img.alt = thumb.querySelector('img')?.alt ?? '';
+    };
+
+    thumbs.forEach((thumb, i) =>
+      thumb.addEventListener(
+        'click',
+        () => {
+          show(i);
+          dialog.showModal();
+          document.documentElement.style.overflow = 'hidden';
+        },
+        { signal },
+      ),
+    );
+    dialog.addEventListener(
+      'close',
+      () => {
+        document.documentElement.style.overflow = '';
+        thumbs[current]?.focus();
+      },
+      { signal },
+    );
+    dialog.querySelector('[data-lightbox="close"]')?.addEventListener('click', () => dialog.close(), { signal });
+    dialog.querySelector('[data-lightbox="prev"]')?.addEventListener('click', () => show(current - 1), { signal });
+    dialog.querySelector('[data-lightbox="next"]')?.addEventListener('click', () => show(current + 1), { signal });
+    // Clicking the dark backdrop (outside the matted photo) closes the viewer.
+    dialog.addEventListener(
+      'click',
+      (e) => {
+        if ((e.target as HTMLElement).classList.contains('lightbox-stage') || e.target === dialog) dialog.close();
+      },
+      { signal },
+    );
+    dialog.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      },
+      { signal },
+    );
+
+    let touchX: number | null = null;
+    dialog.addEventListener('touchstart', (e) => (touchX = e.touches[0].clientX), { signal, passive: true });
+    dialog.addEventListener(
+      'touchend',
+      (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+        touchX = null;
+      },
+      { signal },
+    );
+  }
+
+  initLightbox();
+  document.addEventListener('astro:page-load', initLightbox);
+</script>
