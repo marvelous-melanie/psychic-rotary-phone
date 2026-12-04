@@ -22,6 +22,6 @@ export const weddings: Wedding[] = [
     names: 'Ben & Jenny',
     slug: 'ben-jenny',
     folder: 'wedding-rainy-tent',
-    cover: '0013-couple-leaning-together-under-a-black-umbrella.jpg',
+    cover: '0014-couple-touching-foreheads-on-a-wet-garden-path.jpg',
   },
 ];
