@@ -361,6 +361,31 @@ export function getGalleryCover(slug: string, coverFilename: string) {
 
 ## 9. Routes and Pages
 
+### Live routes (current site)
+
+This section describes what the site serves today; the subsections after it are the original plan and are kept for reference.
+
+| Route                                       | File                              | Notes                                                                                                     |
+| ------------------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `/`                                         | `src/pages/index.astro`           | Hero, intro, a matted photo column, links to both portfolios.                                             |
+| `/weddings/`                                | `src/pages/weddings/index.astro`  | Wedding portfolio hub: "Selected weddings" cards (first names + one cover photo) linking to each wedding. |
+| `/weddings/<slug>/`                         | `src/pages/weddings/[slug].astro` | One wedding as a single photo column in story order, with breadcrumbs and `ImageGallery` structured data. |
+| `/engagements/`                             | `src/pages/engagements.astro`     | Engagement portfolio from `src/assets/galleries/engagements-2026/`.                                       |
+| `/wildlife/`, `/about/`, `/contact/`        | `src/pages/*.astro`               |                                                                                                           |
+| `/wedding-pricing/`, `/engagement-pricing/` | `src/pages/*.astro`               | Packages plus a visible FAQ with matching `FAQPage` structured data.                                      |
+
+Shared pieces:
+
+- `src/components/PhotoColumn.astro` renders the matted, one-photo-per-row column used on the homepage, wildlife, engagements and wedding pages.
+- `src/components/Breadcrumbs.astro` renders a visible breadcrumb trail plus `BreadcrumbList` structured data.
+- `src/lib/seo.ts` `ogImageUrl()` makes a 1200×630 social sharing crop of a photo; every page passes one to `BaseLayout` as `image`.
+
+**Adding a wedding:** export the photos (about 2400px on the long edge, JPEG q85) into `src/assets/galleries/<folder>/` named `0001-short-description.jpg`, `0002-…` in story order; add alt text for each file to `src/data/alt.ts`; add `{ names, slug, folder, cover }` to `src/data/weddings.ts`. The hub card, the page, the sitemap and the structured data follow. Show first names only, and no venue, town or date.
+
+**Redirects** (in `astro.config.mjs`; Astro writes a meta-refresh page with a canonical link for each, and the sitemap leaves them out): `/pricing/` → `/engagement-pricing/`; the retired graduation pages (`/graduations/`, `/graduation-pricing/`, `/graduation-photos/` and its school pages) and `/galleries/graduations-2026/` → `/`; `/galleries/engagements-2026/` → `/engagements/`.
+
+**Sitemap and crawlers:** `@astrojs/sitemap` with a filter that excludes `/galleries/`; `public/llms.txt` summarises the studio, pricing and portfolio pages for AI crawlers and should list any new wedding.
+
 ### Homepage: `src/pages/index.astro`
 
 - Hero image.
